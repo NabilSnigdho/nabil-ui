@@ -2,7 +2,7 @@ import Link from "next/link"
 
 const REGISTRY = `{
   "registries": {
-    "@nabil": "https://www.nabilsnigdho.dev/nabil-ui/r/{style}/{name}.json"
+    "@nabil": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"
   }
 }`
 

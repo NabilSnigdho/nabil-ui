@@ -141,7 +141,7 @@ pnpm install
 pnpm dev              # docs site (vinext app router + RSC) + serves public/r at /r
 pnpm check            # format check + lint + type check (`pnpm check --fix` to fix)
 pnpm test             # Vitest browser mode in system Google Chrome
-pnpm build            # registry JSON + static export: dist/client/$BASE_PATH (HTML, RSC .txt payloads, r/); CI sets `BASE_PATH=/nabil-ui` and deploys it to GitHub Pages
+pnpm build            # registry JSON + static export: dist/client/$BASE_PATH (HTML, RSC .txt payloads, r/); CI deploys it (no BASE_PATH) to GitHub Pages at ui.nabilsnigdho.dev
 pnpm build:registry   # registry JSON only
 pnpm vendor [name...] # refresh official shadcn sources/styles in registry/shadcn
 ```
