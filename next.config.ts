@@ -5,6 +5,6 @@ export default {
   output: "export",
   // Emit dir/index.html so GitHub Pages serves every route.
   trailingSlash: true,
-  // GitHub Pages serves the site under /nabil-ui/ (set in CI).
+  // Optional subpath (no trailing slash); unset for ui.nabilsnigdho.dev.
   basePath: process.env.BASE_PATH,
 } satisfies NextConfig

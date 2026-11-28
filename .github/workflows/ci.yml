@@ -18,17 +18,13 @@ jobs:
       - run: vp check
       # Browser tests use the runner's preinstalled Google Chrome.
       - run: vp test
-      # Static export of the docs site + registry JSON, under the basePath:
-      # dist/client/<repo>/ (incl. r/), with 404.html one level up.
+      # Static export of the docs site + registry JSON (incl. r/) in
+      # dist/client/, served at the root of ui.nabilsnigdho.dev.
       - run: vp build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
-      - if: github.event_name == 'push'
-        run: cp dist/client/404.html dist/client/${{ github.event.repository.name }}/
       - if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: dist/client/${{ github.event.repository.name }}
+          path: dist/client
 
   deploy:
     if: github.event_name == 'push'
