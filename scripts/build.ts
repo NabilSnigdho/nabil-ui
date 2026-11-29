@@ -1,8 +1,21 @@
-// Builds public/r/<base>-<style>/<name>.json for every base × style, the URL
-// layout the shadcn CLI requests with `"@ns": ".../r/{style}/{name}.json"`.
-// `cn-*` style tokens are resolved per style the same way official shadcn does.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
-import { registryItemSchema, registrySchema } from "shadcn/schema"
+// Builds public/r/<base>-<style>/ for every base × style, the URL layout the
+// shadcn CLI requests with `"@ns": ".../r/{style}/{name}.json"`. Like official
+// apps/v4/scripts/build-registry.mts: resolve `cn-*` style tokens into a temp
+// copy per combo, then let `shadcn build` write the item JSON and the
+// registry.json index.
+import { execFile } from "node:child_process"
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join, resolve } from "node:path"
+import { promisify } from "node:util"
+import { registrySchema } from "shadcn/schema"
 import { createStyleMap, transformStyle } from "shadcn/utils"
 
 const BASES = ["radix", "base", "aria"]
@@ -13,53 +26,56 @@ const LEGACY = {
   "new-york": "radix-nova",
   default: "radix-nova",
 }
-const OUT = "public/r"
+const OUT = resolve("public/r")
+const SHADCN = resolve("node_modules/shadcn/dist/index.js")
 
 rmSync(OUT, { recursive: true, force: true })
-const built = new Map<string, Map<string, string>>()
+const tmp = mkdtempSync(join(tmpdir(), "registry-"))
 
-for (const style of STYLES) {
-  const styleMap = createStyleMap(
-    readFileSync(`registry/shadcn/styles/style-${style}.css`, "utf8")
-  )
-  for (const base of BASES) {
-    const registry = registrySchema.parse(
-      JSON.parse(readFileSync(`registry/bases/${base}/registry.json`, "utf8"))
-    )
-    const items = new Map<string, string>()
-    for (const item of registry.items) {
-      const files = await Promise.all(
-        (item.files ?? []).map(async (file) => ({
-          ...file,
-          content: await transformStyle(readFileSync(file.path, "utf8"), {
-            styleMap,
-          }),
-        }))
+try {
+  await Promise.all(
+    STYLES.flatMap((style) => {
+      const styleMap = createStyleMap(
+        readFileSync(`registry/shadcn/styles/style-${style}.css`, "utf8")
       )
-      const json = registryItemSchema.parse({ ...item, files })
-      items.set(
-        item.name,
-        JSON.stringify(
-          {
-            $schema: "https://ui.shadcn.com/schema/registry-item.json",
-            ...json,
-          },
-          null,
-          2
+      return BASES.map(async (base) => {
+        const combo = `${base}-${style}`
+        const dir = join(tmp, combo)
+        const registryFile = `registry/bases/${base}/registry.json`
+        const registry = registrySchema.parse(
+          JSON.parse(readFileSync(registryFile, "utf8"))
         )
-      )
-    }
-    built.set(`${base}-${style}`, items)
-  }
+        // Same relative paths, so registry.json's `path` fields still resolve.
+        for (const item of registry.items)
+          for (const file of item.files ?? []) {
+            mkdirSync(dirname(join(dir, file.path)), { recursive: true })
+            writeFileSync(
+              join(dir, file.path),
+              await transformStyle(readFileSync(file.path, "utf8"), {
+                styleMap,
+              })
+            )
+          }
+        cpSync(registryFile, join(dir, "registry.json"))
+        await promisify(execFile)(process.execPath, [
+          SHADCN,
+          "build",
+          "registry.json",
+          "--cwd",
+          dir,
+          "--output",
+          join(OUT, combo),
+        ])
+      })
+    })
+  )
+} finally {
+  rmSync(tmp, { recursive: true, force: true })
 }
-for (const [legacy, from] of Object.entries(LEGACY))
-  built.set(legacy, built.get(from)!)
 
-for (const [combo, items] of built) {
-  mkdirSync(`${OUT}/${combo}`, { recursive: true })
-  for (const [name, json] of items)
-    writeFileSync(`${OUT}/${combo}/${name}.json`, json)
-}
+for (const [legacy, from] of Object.entries(LEGACY))
+  cpSync(join(OUT, from), join(OUT, legacy), { recursive: true })
+
 console.log(
-  `built ${built.size} styles × ${built.values().next().value!.size} items into ${OUT}`
+  `built ${BASES.length * STYLES.length + Object.keys(LEGACY).length} styles into ${OUT}`
 )
