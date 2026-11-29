@@ -4,7 +4,11 @@ import { SiteShell } from "./site-shell"
 import "../styles.css"
 
 export const metadata: Metadata = {
-  title: { default: "Nabil UI", template: "%s · Nabil UI" },
+  title: {
+    default: "UI - nabilSnigdho",
+    template: "%s · UI - nabilSnigdho",
+  },
+  description: "A small collection of components built on top of shadcn/ui",
 }
 
 export default function RootLayout({

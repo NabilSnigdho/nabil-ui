@@ -101,7 +101,7 @@ export default defineConfig({
     {
       // `vp build` can't be overridden, so build the registry JSON into
       // public/r here; it's copied into the static export with the site.
-      name: "nabil-ui:registry",
+      name: "ui:registry",
       apply: "build",
       buildStart: () => import("./scripts/build.ts").then(() => {}),
     },

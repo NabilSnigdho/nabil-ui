@@ -45,7 +45,7 @@ export function MultiViewCalendarDemos() {
           to go up a view, pick a tile to go down.
         </p>
         <pre className="w-fit max-w-full overflow-x-auto rounded-lg border bg-muted px-4 py-2 text-sm">
-          npx shadcn@latest add @nabil/multi-view-calendar
+          npx shadcn@latest add @ns/multi-view-calendar
         </pre>
       </header>
 

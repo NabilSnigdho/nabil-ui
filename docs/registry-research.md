@@ -1,4 +1,4 @@
-# shadcn registry R&D (nabil-ui-dsb)
+# shadcn registry R&D (ui-dsb)
 
 Researched 2026-11-27 against shadcn-ui/ui `main@0e5b2e6` and `shadcn@4.23.1`. Claims marked
 **(tested)** were verified end-to-end with the real CLI against a local fake registry.
@@ -9,7 +9,7 @@ Researched 2026-11-27 against shadcn-ui/ui `main@0e5b2e6` and `shadcn@4.23.1`. C
   `{radix|base|aria}-{vega|nova|maia|lyra|mira|luma|sera|rhea}` (e.g. `aria-nova`). No separate field.
   React Aria is first-class since 2026-07; Base UI is the default.
 - The only way a third-party registry can serve per-primitive files is the `{style}` URL placeholder
-  in a **namespaced** registry: `"@nabil": "https://<host>/r/{style}/{name}.json"` **(tested)**.
+  in a **namespaced** registry: `"@ns": "https://<host>/r/{style}/{name}.json"` **(tested)**.
 - **GitHub `owner/repo/item` installs do NOT support `{style}`**, so they can't pick a primitive.
   → Host static JSON instead (GitHub Pages from this repo), keep the repo itself as source.
 - Icons: write `<IconPlaceholder lucide tabler hugeicons phosphor remixicon />`; the CLI swaps it for the
@@ -58,8 +58,8 @@ and `transformIcons` are public exports of `shadcn/utils`. `shadcn build` itself
 ## Decision (implemented 2026-11-27)
 
 GitHub Pages hosts the built JSON. Consumers add
-`"@nabil": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"` and run
-`npx shadcn@latest add @nabil/<name>`. The repo layout and commands are in `CLAUDE.md`.
+`"@ns": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"` and run
+`npx shadcn@latest add @ns/<name>`. The repo layout and commands are in `CLAUDE.md`.
 
 - Unlike the first plan, `cn-*` tokens are resolved per style from day one, because the
   React Aria calendar can't wrap the official one (see below) and the styles differ in

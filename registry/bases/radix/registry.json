@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "nabil-ui",
-  "homepage": "https://github.com/NabilSnigdho/nabil-ui",
+  "name": "nabilsnigdho-ui",
+  "homepage": "https://github.com/NabilSnigdho/ui",
   "items": [
     {
       "name": "multi-view-calendar",

@@ -2,7 +2,7 @@ import Link from "next/link"
 
 const REGISTRY = `{
   "registries": {
-    "@nabil": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"
+    "@ns": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"
   }
 }`
 
@@ -11,8 +11,8 @@ function Introduction() {
     <article className="flex max-w-2xl flex-col gap-4 leading-7">
       <h1 className="text-3xl font-semibold tracking-tight">Introduction</h1>
       <p className="text-lg text-muted-foreground">
-        Nabil UI is a small collection of components built on top of shadcn/ui.
-        Like shadcn/ui, it isn't a package: the CLI copies the source into your
+        This is a small collection of components built on top of shadcn/ui. Like
+        shadcn/ui, it isn't a package: the CLI copies the source into your
         project, so you own and edit it.
       </p>
       <p>
@@ -27,15 +27,14 @@ function Introduction() {
         Installation
       </h2>
       <p>
-        Add the <code>@nabil</code> registry to your{" "}
-        <code>components.json</code>:
+        Add the <code>@ns</code> registry to your <code>components.json</code>:
       </p>
       <pre className="overflow-x-auto rounded-lg border bg-muted p-4 text-sm">
         {REGISTRY}
       </pre>
       <p>Then add a component:</p>
       <pre className="overflow-x-auto rounded-lg border bg-muted p-4 text-sm">
-        npx shadcn@latest add @nabil/multi-view-calendar
+        npx shadcn@latest add @ns/multi-view-calendar
       </pre>
     </article>
   )

@@ -1,4 +1,4 @@
-# Nabil UI
+# UI - nabilSnigdho
 
 A small collection of components built on top of [shadcn/ui](https://ui.shadcn.com).
 Like shadcn/ui, it isn't a package: the shadcn CLI copies the source into your
@@ -11,12 +11,12 @@ nova, maia, lyra, mira, luma, sera, rhea) the same way official components do.
 
 ## Installation
 
-Add the `@nabil` registry to your `components.json`:
+Add the `@ns` registry to your `components.json`:
 
 ```json
 {
   "registries": {
-    "@nabil": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"
+    "@ns": "https://ui.nabilsnigdho.dev/r/{style}/{name}.json"
   }
 }
 ```
@@ -24,7 +24,7 @@ Add the `@nabil` registry to your `components.json`:
 Then add a component:
 
 ```bash
-npx shadcn@latest add @nabil/multi-view-calendar
+npx shadcn@latest add @ns/multi-view-calendar
 ```
 
 Official dependencies (`calendar`, `button`, …) are installed from the official
@@ -56,7 +56,7 @@ statically exported (HTML + RSC payloads) and deployed to GitHub Pages.
 To test an install locally, point a shadcn app's registry at the dev server:
 
 ```json
-{ "registries": { "@nabil": "http://localhost:5173/r/{style}/{name}.json" } }
+{ "registries": { "@ns": "http://localhost:5173/r/{style}/{name}.json" } }
 ```
 
 ### Layout

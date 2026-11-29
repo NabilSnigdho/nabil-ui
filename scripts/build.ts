@@ -1,5 +1,5 @@
 // Builds public/r/<base>-<style>/<name>.json for every base × style, the URL
-// layout the shadcn CLI requests with `"@nabil": ".../r/{style}/{name}.json"`.
+// layout the shadcn CLI requests with `"@ns": ".../r/{style}/{name}.json"`.
 // `cn-*` style tokens are resolved per style the same way official shadcn does.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { registryItemSchema, registrySchema } from "shadcn/schema"

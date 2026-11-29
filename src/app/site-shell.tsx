@@ -17,7 +17,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarRail,
   SidebarTrigger,
   useSidebar,
 } from "@/registry/shadcn/base/ui/sidebar"
@@ -39,16 +38,37 @@ const NAV = [
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-12 items-center gap-2 border-b bg-background px-4">
-          <SidebarTrigger />
-          <span className="text-sm font-medium md:hidden">Nabil UI</span>
-        </header>
-        <div className="p-6 md:p-8">{children}</div>
-      </SidebarInset>
+    // Desktop: full-width header, then a sidebar pinned open below it (the
+    // window scrolls the content, the sidebar scrolls on its own). Mobile:
+    // the trigger opens the sidebar as a sheet.
+    <SidebarProvider open className="flex-col [--header-height:--spacing(12)]">
+      <header className="sticky top-0 z-20 flex h-(--header-height) items-center gap-2 border-b bg-background px-4">
+        <SidebarTrigger className="md:hidden" />
+        <Brand />
+      </header>
+      <div className="flex flex-1">
+        <AppSidebar />
+        <SidebarInset>
+          <div className="p-6 md:p-8">{children}</div>
+        </SidebarInset>
+      </div>
     </SidebarProvider>
+  )
+}
+
+function Brand() {
+  const { setOpenMobile } = useSidebar()
+
+  return (
+    <Link
+      href="/"
+      className="flex items-center gap-2 text-base font-semibold"
+      onClick={() => setOpenMobile(false)}
+    >
+      {/* ponytail: root path, prefix it if BASE_PATH comes back */}
+      <img src="/icon.svg" alt="" className="size-6 rounded-sm" />
+      UI - nabilSnigdho
+    </Link>
   )
 }
 
@@ -57,11 +77,9 @@ function AppSidebar() {
   const { setOpenMobile } = useSidebar()
 
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <Link href="/" className="px-2 py-1 text-base font-semibold">
-          Nabil UI
-        </Link>
+    <Sidebar className="top-(--header-height) h-[calc(100svh-var(--header-height))]">
+      <SidebarHeader className="px-4 py-3 md:hidden">
+        <Brand />
       </SidebarHeader>
       <SidebarContent>
         {NAV.map((group) => (
@@ -88,7 +106,6 @@ function AppSidebar() {
       <SidebarFooter>
         <ThemeControls />
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   )
 }

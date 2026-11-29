@@ -141,7 +141,7 @@ pnpm install
 pnpm dev              # docs site (vinext app router + RSC) + serves public/r at /r
 pnpm check            # format check + lint + type check (`pnpm check --fix` to fix)
 pnpm test             # Vitest browser mode in system Google Chrome
-pnpm build            # registry JSON + static export: dist/client/$BASE_PATH (HTML, RSC .txt payloads, r/); CI deploys it (no BASE_PATH) to GitHub Pages at ui.nabilsnigdho.dev
+pnpm build            # registry JSON + static export: dist/client (HTML, RSC .txt payloads, r/); CI deploys it to GitHub Pages at ui.nabilsnigdho.dev
 pnpm build:registry   # registry JSON only
 pnpm vendor [name...] # refresh official shadcn sources/styles in registry/shadcn
 ```
@@ -151,12 +151,12 @@ The pre-commit hook (`vp staged`, added after the beads section of
 check, test and build (`.github/workflows/ci.yml`).
 
 Local install test: point a shadcn app's `registries` at
-`"@nabil": "http://localhost:5173/r/{style}/{name}.json"` and run `npx shadcn add @nabil/<name>`.
+`"@ns": "http://localhost:5173/r/{style}/{name}.json"` and run `npx shadcn add @ns/<name>`.
 
 ## Architecture Overview
 
 - `registry/bases/{radix,base,aria}/` — our components, one implementation per primitive library, plus a `registry.json` per base.
-- `src/app/` — docs site: a Next.js-style App Router app built by [vinext](https://vinext.dev) (`vinext()` in `vite.config.ts`, `next.config.ts` for `output: "export"`, `basePath`, `trailingSlash`). Pages are server components by default; interactive bits are `"use client"` files (`site-shell.tsx`, `demos.tsx`). Static export writes each route's HTML plus its RSC payload (`index.txt`), so client-side navigation works on GitHub Pages. `BASE_PATH` must have no trailing slash (`/nabil-ui/` breaks prerendering with 308s). `.next/`, `.vinext/` and `next-env.d.ts` are generated and gitignored.
+- `src/app/` — docs site: a Next.js-style App Router app built by [vinext](https://vinext.dev) (`vinext()` in `vite.config.ts`, `next.config.ts` for `output: "export"`, `basePath`, `trailingSlash`). Pages are server components by default; interactive bits are `"use client"` files (`site-shell.tsx`, `demos.tsx`). Static export writes each route's HTML plus its RSC payload (`index.txt`), so client-side navigation works on GitHub Pages. `.next/`, `.vinext/` and `next-env.d.ts` are generated and gitignored.
 - `registry/shadcn/` — vendored official shadcn sources (unresolved `cn-*` tokens) and `styles/style-*.css`. Not shipped; installs pull the official items via `registryDependencies`.
 - `scripts/build.ts` resolves `cn-*` tokens per style and writes every `<base>-<style>` combo (+ legacy `new-york*`/`default`).
 - Why this layout, and CLI transform gotchas: `docs/registry-research.md`.
