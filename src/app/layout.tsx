@@ -1,7 +1,12 @@
 import type { Metadata } from "next"
+import { Outfit } from "next/font/google"
+
+import "../styles.css"
+import { cn } from "@/src/lib/utils"
 
 import { SiteShell } from "./site-shell"
-import "../styles.css"
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
   title: {
@@ -17,9 +22,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    // Style/dark classes live on <html> so portals (the mobile sidebar sheet,
-    // tooltips) pick them up too.
-    <html lang="en" className="style-nova">
+    // The dark class lives on <html> so portals pick it up too.
+    <html lang="en" className={cn("font-sans", outfit.variable)}>
       <body>
         <SiteShell>{children}</SiteShell>
       </body>

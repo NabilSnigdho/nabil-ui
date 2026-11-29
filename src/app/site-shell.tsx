@@ -19,9 +19,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/registry/shadcn/base/ui/sidebar"
-
-const STYLES = ["vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
+} from "@/src/components/ui/sidebar"
 
 const NAV = [
   {
@@ -111,38 +109,20 @@ function AppSidebar() {
 }
 
 function ThemeControls() {
-  const [style, setStyle] = React.useState("nova")
   const [dark, setDark] = React.useState(false)
 
   React.useEffect(() => {
-    const html = document.documentElement
-    html.classList.remove(...STYLES.map((s) => `style-${s}`))
-    html.classList.add(`style-${style}`)
-    html.classList.toggle("dark", dark)
-  }, [style, dark])
+    document.documentElement.classList.toggle("dark", dark)
+  }, [dark])
 
   return (
-    <div className="flex flex-col gap-2 px-2 text-sm">
-      <label className="flex items-center justify-between gap-2">
-        Style
-        <select
-          className="rounded-md border bg-background px-2 py-1"
-          value={style}
-          onChange={(e) => setStyle(e.target.value)}
-        >
-          {STYLES.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </label>
-      <label className="flex items-center justify-between gap-2">
-        Dark
-        <input
-          type="checkbox"
-          checked={dark}
-          onChange={(e) => setDark(e.target.checked)}
-        />
-      </label>
-    </div>
+    <label className="flex items-center justify-between gap-2 px-2 text-sm">
+      Dark
+      <input
+        type="checkbox"
+        checked={dark}
+        onChange={(e) => setDark(e.target.checked)}
+      />
+    </label>
   )
 }

@@ -7,6 +7,10 @@ import { playwright } from "vite-plus/test/browser-playwright"
 // Same layout as shadcn-ui/ui's prettier `importOrder`: react, packages, then
 // project aliases in a fixed order, then relative imports.
 const aliasGroups = [
+  "@/src/lib",
+  "@/src/hooks",
+  "@/src/components/ui",
+  "@/src/components",
   "@/lib",
   "@/hooks",
   "@/components/ui",
@@ -78,7 +82,7 @@ export default defineConfig({
   // Run by the pre-commit hook (.beads/hooks/pre-commit).
   staged: { "*": "vp check --fix" },
   test: {
-    include: ["registry/**/*.test.tsx"],
+    include: ["{registry,src}/**/*.test.tsx"],
     // Real browser: focus and `visibility` behaviour don't reproduce in jsdom.
     browser: {
       enabled: true,
