@@ -11,5 +11,5 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
-  "cSpell.words": ["voidzero"]
+  "cSpell.words": ["noninteractive", "tabler", "voidzero"]
 }

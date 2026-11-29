@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import { ThemeProvider } from "next-themes"
 import { Outfit } from "next/font/google"
 
 import "../styles.css"
 import { cn } from "@/src/lib/utils"
+import { TooltipProvider } from "@/src/components/ui/tooltip"
 
 import { SiteShell } from "./site-shell"
 
@@ -23,9 +25,22 @@ export default function RootLayout({
 }) {
   return (
     // The dark class lives on <html> so portals pick it up too.
-    <html lang="en" className={cn("font-sans", outfit.variable)}>
+    <html
+      lang="en"
+      className={cn("font-sans", outfit.variable)}
+      suppressHydrationWarning
+    >
       <body>
-        <SiteShell>{children}</SiteShell>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <TooltipProvider>
+            <SiteShell>{children}</SiteShell>
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

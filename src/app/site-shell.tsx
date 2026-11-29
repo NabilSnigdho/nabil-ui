@@ -1,13 +1,24 @@
 "use client"
 
 import * as React from "react"
+import { IconMoonStars, IconSunHigh, IconSunMoon } from "@tabler/icons-react"
+import { useTheme } from "next-themes"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { Button } from "@/src/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/src/components/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -43,6 +54,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-20 flex h-(--header-height) items-center gap-2 border-b bg-background px-4">
         <SidebarTrigger className="md:hidden" />
         <Brand />
+        <ModeToggle className="ml-auto" />
       </header>
       <div className="flex flex-1">
         <AppSidebar />
@@ -101,28 +113,47 @@ function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter>
-        <ThemeControls />
-      </SidebarFooter>
     </Sidebar>
   )
 }
 
-function ThemeControls() {
-  const [dark, setDark] = React.useState(false)
+const THEMES = [
+  { value: "light", label: "Light", Icon: IconSunHigh },
+  { value: "dark", label: "Dark", Icon: IconMoonStars },
+  { value: "system", label: "System", Icon: IconSunMoon },
+] as const
 
-  React.useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark)
-  }, [dark])
+function ModeToggle({ className }: { className?: string }) {
+  const { theme, setTheme } = useTheme()
+  // theme is unknown during SSR/static export; show System until hydrated.
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
+  const { Icon } = THEMES.find((t) => mounted && t.value === theme) ?? THEMES[2]
 
   return (
-    <label className="flex items-center justify-between gap-2 px-2 text-sm">
-      Dark
-      <input
-        type="checkbox"
-        checked={dark}
-        onChange={(e) => setDark(e.target.checked)}
-      />
-    </label>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<Button variant="ghost" size="icon" className={className} />}
+      >
+        <Icon className="size-4" />
+        <span className="sr-only">Toggle theme</span>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-40">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Theme</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+            {THEMES.map(({ value, label, Icon }) => (
+              <DropdownMenuRadioItem key={value} value={value}>
+                <Icon />
+                {label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

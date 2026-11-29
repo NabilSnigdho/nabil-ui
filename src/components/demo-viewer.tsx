@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CodeIcon, EyeIcon } from "@phosphor-icons/react"
+import { IconCode, IconEye } from "@tabler/icons-react"
 import { useAtom } from "jotai"
 
 import {
@@ -67,11 +67,11 @@ export function DemoViewer({
       <div className="flex flex-wrap items-center gap-2 border-b px-2">
         <TabsList variant="line">
           <TabsTrigger value="preview">
-            <EyeIcon />
+            <IconEye />
             Preview
           </TabsTrigger>
           <TabsTrigger value="code">
-            <CodeIcon />
+            <IconCode />
             Code
           </TabsTrigger>
         </TabsList>
